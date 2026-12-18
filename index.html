@@ -911,6 +911,21 @@ const SHARED = { url: '' };
   const who=$('who'),sheet=$('sheet');
   const syncLock=()=>document.documentElement.classList.toggle('lock',!who.hidden||!sheet.hidden);
 
+  /* 뒤로가기: 열린 화면(게임·나는 누구·메뉴)마다 기록 1칸, 뒤로가기 한 번에 하나씩 닫힘 */
+  const layers=[];if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(history.state&&history.state.ws)history.replaceState(null,'',location.href);
+  function pushLayer(name,close){
+    history.replaceState(Object.assign({},history.state,{y:Math.round(scrollY)}),'',location.href);
+    layers.push({name,close});history.pushState({ws:layers.length},'',location.href);
+  }
+  function backLayer(name){const t=layers[layers.length-1];if(t&&t.name===name){history.back();return true}return false}
+  window.addEventListener('popstate',e=>{
+    const d=(e.state&&e.state.ws)||0;
+    const had=layers.length;
+    while(layers.length>d)layers.pop().close();
+    if(had===layers.length&&e.state&&typeof e.state.y==='number'){const y=e.state.y;window.scrollTo({top:y,behavior:'instant'});setTimeout(()=>window.scrollTo({top:y,behavior:'instant'}),60);}
+  });
+
   /* ── 나는 누구 ── */
   const MK='ws2026-me';
   let me=store.get(MK);if(NAMES.indexOf(me)<0)me=null;
@@ -918,8 +933,10 @@ const SHARED = { url: '' };
     $('whoGrid').innerHTML=PEOPLE.map(p=>`<li><button type="button" data-n="${esc(p.n)}" aria-current="${p.n===me}">${av(p.n)}<b>${esc(p.n)}</b><small>${esc(p.r)}</small></button></li>`).join('');
     $('whoX').hidden=!me;
     who.hidden=false;who.scrollTop=0;syncLock();
+    if(me)pushLayer('who',hideWho);
   }
-  function closeWho(){who.hidden=true;syncLock()}
+  function hideWho(){who.hidden=true;syncLock()}
+  function closeWho(){if(!backLayer('who'))hideWho()}
   $('whoGrid').addEventListener('click',e=>{
     const b=e.target.closest('button[data-n]');if(!b)return;
     me=b.dataset.n;store.set(MK,me);migrateCheck();closeWho();renderMe();window.scrollTo(0,0);
@@ -941,9 +958,21 @@ const SHARED = { url: '' };
 
   /* ── 메뉴 ── */
   const menuBtn=$('menuBtn'),nav=$('nav');
-  function closeNav(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
-  menuBtn.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false')});
-  nav.addEventListener('click',e=>{if(e.target.tagName==='A')closeNav()});
+  function hideNav(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+  function closeNav(){if(!backLayer('nav'))hideNav()}
+  menuBtn.addEventListener('click',()=>{
+    if(nav.classList.contains('open')){closeNav();return}
+    nav.classList.add('open');menuBtn.setAttribute('aria-expanded','true');pushLayer('nav',hideNav);
+  });
+  nav.addEventListener('click',e=>{
+    const a=e.target.closest('a');if(!a)return;
+    if(nav.classList.contains('open')&&layers.length&&layers[layers.length-1].name==='nav'){
+      e.preventDefault();const id=a.getAttribute('href');
+      layers.pop();hideNav();
+      /* 메뉴 기록 칸을 섹션 이동으로 바꿔 씀: 뒤로가기 한 번 = 이전 위치 */
+      history.replaceState(null,'',id);const t=document.querySelector(id);if(t)t.scrollIntoView();
+    }
+  });
 
   /* ── 주소 복사 ── */
   $('copyBtn').addEventListener('click',()=>{
@@ -1470,8 +1499,10 @@ const SHARED = { url: '' };
     sheet.hidden=false;syncLock();B.scrollTop=0;
     cleanup=g.run()||null;
     $('shX').focus();
+    pushLayer('game',hideGame);
   }
-  function closeGame(){
+  function closeGame(){if(sheet.hidden)return;if(!backLayer('game'))hideGame()}
+  function hideGame(){
     if(sheet.hidden)return;
     if(cleanup){cleanup();cleanup=null}
     B.onclick=F.onclick=null;B.innerHTML='';F.innerHTML='';
