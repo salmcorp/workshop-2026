@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#EBFBF7">
+<title>2026 워크샵 (삶)</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+:root{
+  --mint:#00CBA1; --mint-d:#00845F; --mint-bg:#EBFBF7;
+  --bg:#F5F5F7; --ink:#1D1D1F; --sub:#6E6E73; --line:#E5E5EA; --white:#fff;
+  --blue:#EFF3FE; --orange:#FFF2EA; --pink:#FEEEF0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+svg{display:block;max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--mint-d);outline-offset:2px}
+
+/* 상단 내비 */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;min-height:44px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--mint);display:block}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;border-radius:12px;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;content:""}
+.menu-btn span::before{position:absolute;top:-6px}
+.menu-btn span::after{position:absolute;top:6px}
+.nav{display:flex;gap:4px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:100px;text-decoration:none;font-size:15px;font-weight:500;color:var(--sub)}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+
+/* 히어로 */
+.hero{background:var(--mint-bg)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:0}
+.hero-txt{padding-bottom:56px;min-width:0}
+.tag{display:inline-block;padding:6px 12px;border-radius:100px;background:var(--white);color:var(--mint-d);font-size:13px;font-weight:600}
+h1{font-size:56px;line-height:1.15;font-weight:700;letter-spacing:-1.4px;margin:14px 0 10px}
+.when{font-size:18px;font-weight:600}
+.why{margin-top:18px;color:var(--ink);font-size:17px;line-height:1.65;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips li{padding:7px 12px;border-radius:100px;background:var(--white);font-size:14px;font-weight:500}
+.cold{margin-top:14px;font-size:14px;color:var(--sub)}
+.hero-art{align-self:end;min-width:0}
+.hero-art svg{width:100%;height:auto}
+
+/* 섹션 공통 */
+section{padding:56px 0 0;scroll-margin-top:60px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.sec-h h2{font-size:28px;font-weight:700;letter-spacing:-.5px}
+.sec-h span{font-size:13px;font-weight:600;color:var(--mint-d);letter-spacing:.4px}
+.card{background:var(--white);border-radius:16px;padding:22px;min-width:0}
+.card h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.t-mint{background:var(--mint-bg)}.t-blue{background:var(--blue)}.t-orange{background:var(--orange)}.t-pink{background:var(--pink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mt{margin-top:16px}
+.note{font-size:14px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;border-radius:100px;border:0;background:var(--mint);color:#fff;font-weight:600;font-size:16px;text-decoration:none;text-shadow:0 0 1px rgba(0,80,60,.35)}
+.btn.line{background:var(--white);color:var(--ink);border:1px solid var(--line);text-shadow:none}
+.btn.dark{background:var(--ink);color:#fff;text-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.dots li{position:relative;padding-left:14px;margin-top:6px}
+.dots li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+
+/* 시간표 */
+.day-h{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.day-h b{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;font-weight:700;text-shadow:0 0 1px rgba(0,80,60,.4)}
+.day-h h3{margin:0}
+.tl li{display:grid;grid-template-columns:54px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.tl li:last-child{padding-bottom:0}
+.tl time,.tl .nt{font-weight:700;color:var(--mint-d);font-variant-numeric:tabular-nums;font-size:15px;padding-top:1px}
+.tl .nt{color:var(--sub);font-weight:600;font-size:13px;padding-top:3px}
+.tl div{position:relative;padding-left:16px;min-width:0}
+.tl div::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.tl li:not(:last-child) div::after{content:"";position:absolute;left:3.5px;top:1.3em;bottom:-18px;width:1px;background:var(--line)}
+.tl small{display:block;color:var(--sub);font-size:14px}
+.inout{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.inout span span{color:var(--mint-d)}
+
+/* 장소 */
+.addr{font-size:20px;font-weight:700;margin:4px 0 14px}
+/* 이동 */
+.car dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.car dt{color:var(--sub);font-size:14px;padding-top:1px}
+.car dd{margin:0;font-weight:600}
+.car .ico{width:44px;height:44px;border-radius:12px;background:var(--white);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+
+/* 말해보삶 */
+.talk{background:var(--mint-d);color:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.talk h2{font-size:34px;font-weight:700;letter-spacing:-.6px}
+.talk .en{font-size:13px;font-weight:600;opacity:.85;letter-spacing:.4px}
+.talk p{margin-top:10px;font-size:17px}
+.talk .rules{margin-top:16px}
+.talk .rules li{position:relative;padding-left:16px;margin-top:7px;font-size:15px}
+.talk .rules li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#fff}
+.cd-box{background:#fff;color:var(--ink);border-radius:16px;padding:20px;min-width:0}
+.cd-box .lab{font-size:14px;color:var(--sub);font-weight:600}
+.cd-box .dl{font-size:18px;font-weight:700;margin-top:2px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.cd div{background:var(--mint-bg);border-radius:12px;padding:10px 0;text-align:center}
+.cd b{display:block;font-size:26px;font-weight:700;color:var(--mint-d);font-variant-numeric:tabular-nums;line-height:1.2}
+.cd span{font-size:12px;color:var(--sub)}
+.cd-done{margin:14px 0;padding:16px;border-radius:12px;background:var(--mint-bg);font-weight:700;color:var(--mint-d)}
+.cd-box .btn{width:100%}
+.cd-box .by{margin-top:10px;font-size:13px;color:var(--sub);text-align:center}
+
+/* 준비물 */
+.chk li{border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk label{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid #C7C7CC;border-radius:8px;background:#fff;cursor:pointer;position:relative}
+.chk input:checked{background:var(--mint);border-color:var(--mint)}
+.chk input:checked::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:checked + span{color:var(--sub);text-decoration:line-through}
+.chk small{color:var(--sub);font-size:14px}
+
+/* 식구 */
+.fam{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.fam li{background:var(--white);border-radius:16px;padding:16px 8px 14px;text-align:center;min-width:0}
+.av{width:100%;max-width:112px;aspect-ratio:1;height:auto;border-radius:50%;margin:0 auto 10px;overflow:hidden}
+.fam b{display:block;font-size:16px;font-weight:700}
+.fam small{display:block;font-size:13px;color:var(--sub);min-height:1.5em}
+
+/* 게임 */
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool button{min-height:44px;padding:0 14px;border-radius:100px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;color:#A1A1A6;text-decoration:line-through}
+.pool button[aria-pressed="true"]{background:var(--mint-bg);border-color:var(--mint);color:var(--mint-d);text-decoration:none}
+.duty{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.duty li{border-radius:16px;padding:14px;min-width:0}
+.duty span{display:block;font-size:14px;color:var(--sub);font-weight:600}
+.duty b{display:block;font-size:20px;font-weight:700;margin-top:2px;min-height:1.5em}
+.duty li.on b{color:var(--mint-d)}
+.bal-n{font-size:14px;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+.bal{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:10px 0 16px}
+.bal button{min-height:112px;padding:14px 10px;border-radius:16px;border:2px solid transparent;font-size:18px;font-weight:700;line-height:1.35}
+.bal .a{background:var(--blue)}.bal .b{background:var(--orange)}
+.bal button[aria-pressed="true"]{border-color:var(--mint-d)}
+.bal i{align-self:center;font-style:normal;font-weight:700;color:var(--sub);font-size:14px}
+.sing{margin:4px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;counter-reset:s}
+.sing li{counter-increment:s;display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.sing li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--pink);font-size:13px;display:flex;align-items:center;justify-content:center}
+.empty{color:var(--sub);font-size:15px;margin:4px 0 16px}
+
+footer{padding:48px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:100px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:calc(100vw - 40px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:899px){
+  .menu-btn{display:flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:56px;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 14px;flex-direction:column;gap:0}
+  .nav.open{display:flex}
+  .nav a{min-height:48px;font-size:16px;color:var(--ink);border-radius:12px}
+  .hero .wrap{grid-template-columns:1fr;gap:8px;padding-top:32px}
+  .hero-txt{padding-bottom:8px}
+  h1{font-size:36px;letter-spacing:-.8px}
+  .when{font-size:16px}
+  .why{font-size:16px}
+  section{padding-top:44px}
+  .sec-h h2{font-size:24px}
+  .g2{grid-template-columns:1fr}
+  .card{padding:18px}
+  .talk{grid-template-columns:1fr;padding:22px 18px;gap:20px}
+  .talk h2{font-size:28px}
+  .fam{grid-template-columns:repeat(2,1fr)}
+  .bal button{font-size:16px;min-height:104px}
+}
+@media (min-width:560px) and (max-width:899px){.fam{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:359px){.duty,.sing{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media print{.top,.toast,.menu-btn{display:none}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>2026 워크샵</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="섹션">
+      <a href="#schedule">일정</a>
+      <a href="#place">장소</a>
+      <a href="#ride">이동</a>
+      <a href="#talk">말해보삶</a>
+      <a href="#pack">준비물</a>
+      <a href="#family">식구</a>
+      <a href="#games">게임</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="tag">(주)삶 · 1박 2일</span>
+      <h1>2026 워크샵</h1>
+      <p class="when">12월 21일(월) ~ 22일(화) · 소소온기 (남양주)</p>
+      <p class="why">이번 워크샵은 「이야기 &amp; 쉼」.<br>일 얘기 말고 서로 얘기하고, 고기 구워 먹고, 쉬다 오는 1박 2일.</p>
+      <ul class="chips">
+        <li>바베큐</li><li>작은 온천</li><li>캠프파이어 (불멍)</li><li>노래방</li><li>보드게임</li><li>카이 동반</li>
+      </ul>
+      <p class="cold">추울 수 있음. 옷 따뜻하게.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 640 380">
+        <circle cx="520" cy="70" r="30" fill="#fff"/>
+        <path d="M0 250c80-70 150-80 230-40 70-60 170-70 250-10 60-30 120-20 160 10v170H0z" fill="#CDF3EA"/>
+        <path d="M0 300c120-40 240-44 360-20 110-26 200-20 280 0v100H0z" fill="#fff"/>
+        <!-- 나무 -->
+        <g fill="#00845F"><path d="M70 300l32-70 32 70z"/><path d="M78 262l24-52 24 52z"/><path d="M548 296l28-62 28 62z"/><path d="M555 262l21-46 21 46z"/></g>
+        <g fill="#01AF9C"><path d="M128 306l24-52 24 52z"/><path d="M134 276l18-40 18 40z"/></g>
+        <g fill="#fff"><path d="M90 236l12-26 12 26c-8-5-16-5-24 0z"/><path d="M565 240l11-24 11 24c-7-5-15-5-22 0z"/><path d="M143 258l9-22 9 22c-6-4-12-4-18 0z"/></g>
+        <g fill="#8B5A3C"><rect x="98" y="300" width="8" height="14"/><rect x="572" y="296" width="8" height="14"/><rect x="149" y="306" width="6" height="10"/></g>
+        <!-- 집 -->
+        <rect x="216" y="212" width="170" height="100" rx="6" fill="#FFE3CC"/>
+        <path d="M200 220l101-72 101 72z" fill="#00845F"/>
+        <path d="M222 204l79-56 79 56c-52-22-106-22-158 0z" fill="#fff"/>
+        <rect x="344" y="150" width="20" height="36" fill="#C98B5B"/>
+        <rect x="340" y="144" width="28" height="9" rx="4" fill="#fff"/>
+        <rect x="238" y="238" width="44" height="40" rx="6" fill="#FFD27A"/>
+        <path d="M260 238v40M238 258h44" stroke="#FFE3CC" stroke-width="4"/>
+        <rect x="316" y="244" width="40" height="68" rx="6" fill="#C98B5B"/>
+        <circle cx="347" cy="280" r="3" fill="#FFE3CC"/>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M354 132c-8-10 8-16 0-26"/><path d="M368 118c-8-10 8-16 0-26"/></g>
+        <!-- 온천 -->
+        <ellipse cx="500" cy="336" rx="86" ry="24" fill="#C9C9CF"/>
+        <ellipse cx="500" cy="332" rx="74" ry="18" fill="#BFD6FF"/>
+        <ellipse cx="500" cy="330" rx="60" ry="12" fill="#EFF3FE"/>
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M476 306c-10-12 10-18 0-32"/><path d="M502 300c-10-12 10-18 0-32"/><path d="M528 306c-10-12 10-18 0-32"/></g>
+        <!-- 캠프파이어 -->
+        <circle cx="168" cy="338" r="46" fill="#FFF2EA"/>
+        <path d="M168 300c16 16 24 26 24 38a24 24 0 01-48 0c0-8 5-14 10-20 2 6 5 8 8 8-2-10 0-18 6-26z" fill="#FF8A3D"/>
+        <path d="M168 326c8 8 11 12 11 18a11 11 0 01-22 0c0-6 5-10 11-18z" fill="#FFD27A"/>
+        <g stroke="#8B5A3C" stroke-width="9" stroke-linecap="round"><path d="M140 364l56-12"/><path d="M196 364l-56-12"/></g>
+        <!-- 카이 -->
+        <g transform="translate(232 318)">
+          <ellipse cx="30" cy="36" rx="24" ry="16" fill="#E8A866"/>
+          <ellipse cx="22" cy="40" rx="10" ry="9" fill="#fff"/>
+          <path d="M52 30c10-2 12-12 8-18" stroke="#E8A866" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M2 8l4-16 12 10zM34 8l-4-16-12 10z" fill="#D18F4E"/>
+          <circle cx="18" cy="16" r="15" fill="#E8A866"/>
+          <ellipse cx="18" cy="22" rx="8" ry="6" fill="#fff"/>
+          <circle cx="12" cy="14" r="2" fill="#1D1D1F"/><circle cx="24" cy="14" r="2" fill="#1D1D1F"/>
+          <ellipse cx="18" cy="20" rx="2.6" ry="2" fill="#1D1D1F"/>
+        </g>
+        <!-- 눈 -->
+        <g fill="#fff"><circle cx="60" cy="60" r="4"/><circle cx="150" cy="120" r="3"/><circle cx="240" cy="50" r="3.5"/><circle cx="420" cy="90" r="4"/><circle cx="470" cy="180" r="3"/><circle cx="600" cy="150" r="4"/><circle cx="30" cy="190" r="3"/><circle cx="330" cy="30" r="3"/><circle cx="610" cy="30" r="3"/><circle cx="190" cy="190" r="3"/><circle cx="430" cy="240" r="3"/></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- 일정 -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="sec-h"><h2>일정</h2><span>SCHEDULE</span></div>
+    <div class="g2">
+      <div class="card">
+        <div class="day-h"><b>월</b><h3>12월 21일</h3></div>
+        <ol class="tl">
+          <li><time>11:00</time><div>주간 회의<small>11:45까지</small></div></li>
+          <li><span class="nt">점심</span><div>먹고 싶은 사람 같이 먹기</div></li>
+          <li><time>12:45</time><div>최성웅 차 팀 출발<small>장보기 들렀다 감</small></div></li>
+          <li><time>13:30</time><div>카카오 벤티 팀 출발<small>이동 약 1시간 15분</small></div></li>
+          <li><time>14:30</time><div>체크인 가능 (14:30부터)</div></li>
+          <li><span class="nt">저녁</span><div>바베큐 · 온천 · 캠프파이어 · 노래방 · 보드게임<small>순서는 자유</small></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="day-h"><b>화</b><h3>12월 22일</h3></div>
+        <ol class="tl">
+          <li><time>10:50</time><div>두 차 모두 출발<small>오전 귀가</small></div></li>
+          <li><span class="nt">귀가 후</span><div>휴무</div></li>
+        </ol>
+        <div class="card t-mint mt" style="padding:16px">
+          <p class="inout"><span>체크인 <span>14:30</span></span><span>체크아웃 <span id="checkout">오전 11시</span></span></p>
+        </div>
+        <ul class="dots mt">
+          <li>수·목 연차 편하게 사용</li>
+          <li>기타 건의 사항 있으면 다 말해 주세요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 장소 -->
+<section id="place">
+  <div class="wrap">
+    <div class="sec-h"><h2>장소</h2><span>PLACE</span></div>
+    <div class="g2">
+      <div class="card">
+        <h3>소소온기 (남양주)</h3>
+        <p class="note">주소</p>
+        <p class="addr" id="addr">경기도 남양주시 수동면 수산리 599</p>
+        <div class="btns">
+          <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EC%88%98%EB%8F%99%EB%A9%B4%20%EC%88%98%EC%82%B0%EB%A6%AC%20599" target="_blank" rel="noopener">카카오맵</a>
+          <a class="btn line" href="https://naver.me/FxFtwYf9" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn line" href="https://www.airbnb.co.kr/rooms/53387152" target="_blank" rel="noopener">에어비앤비</a>
+          <button class="btn line" type="button" id="copyBtn">주소 복사</button>
+        </div>
+      </div>
+      <div class="card t-orange">
+        <h3>숙소 안내</h3>
+        <ul class="dots">
+          <li>집기와 바베큐 장비는 모두 준비되어 있음</li>
+          <li>음식 · 음료 · 식수는 준비해서 방문</li>
+          <li>작은 온천, 캠프파이어(불멍 가능), 노래방, 보드게임 몇 개 있음</li>
+          <li>가까운 마트: 하나로마트 (운수리 95-66), 다산식자재마트 (운수리 90-4)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 이동 -->
+<section id="ride">
+  <div class="wrap">
+    <div class="sec-h"><h2>이동</h2><span>RIDES</span></div>
+    <div class="g2">
+      <div class="card t-blue car">
+        <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><rect x="2" y="7" width="24" height="13" rx="4" fill="#1D1D1F"/><rect x="5" y="9.5" width="7" height="5" rx="1.5" fill="#EFF3FE"/><rect x="14" y="9.5" width="9" height="5" rx="1.5" fill="#EFF3FE"/><circle cx="8" cy="21" r="3" fill="#6E6E73"/><circle cx="20" cy="21" r="3" fill="#6E6E73"/></svg></div>
+        <h3>카카오 벤티 팀</h3>
+        <dl>
+          <dt>가는 날</dt><dd>월 13:30 출발</dd>
+          <dt>오는 날</dt><dd>화 10:50 출발</dd>
+          <dt>인원</dt><dd>5인 (기사님과 얘기하면 6인까지)</dd>
+        </dl>
+      </div>
+      <div class="card t-mint car">
+        <div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M3 17c0-3 1-4 3-4l2-5c.5-1.3 1.4-2 3-2h6c1.600 0 2.500.7 3 2l2 5c2 0 3 1 3 4v3H3z" fill="#00845F"/><path d="M9 13l1.500-4h7L19 13z" fill="#EBFBF7"/><circle cx="8" cy="21" r="3" fill="#1D1D1F"/><circle cx="20" cy="21" r="3" fill="#1D1D1F"/></svg></div>
+        <h3>최성웅 차 팀</h3>
+        <dl>
+          <dt>가는 날</dt><dd>월 12:45 출발 (장보기 담당)</dd>
+          <dt>오는 날</dt><dd>화 10:50 출발</dd>
+          <dt>인원</dt><dd>5인 (잘하면 4인)</dd>
+          <dt>카이</dt><dd>탑승. 한 명이 안고 타기</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="g2 mt">
+      <div class="card">
+        <h3>누가 어느 차</h3>
+        <p>미정</p>
+        <p class="note" style="margin-top:6px">이동 약 1시간 15분</p>
+      </div>
+      <div class="card">
+        <h3>장보기 · 하나로마트 운수리</h3>
+        <ul class="dots">
+          <li>고기 <span class="note">(소고기는 코스트코 미리 주문 완료)</span></li>
+          <li>술</li>
+          <li>과자 / 음식</li>
+          <li>식수</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 말해보삶 -->
+<section id="talk">
+  <div class="wrap">
+    <div class="talk">
+      <div>
+        <span class="en">TALK · 영비님이 만든 질문지</span>
+        <h2>말해보삶</h2>
+        <p>일 얘기 말고 서로 얘기. 워크샵 전에 각자 18개 질문에 답하고, 숙소에서 같이 엶.</p>
+        <ul class="rules">
+          <li>18문항 · 약 30분</li>
+          <li>모든 질문에 답해야 함</li>
+          <li>마감 전에는 답이 아무에게도 보이지 않음. 마감 뒤 워크샵 화면에서 공개</li>
+          <li>1~13번은 이름과 함께, 14~18번은 끝까지 익명</li>
+          <li>쓰는 즉시 저장. 마감 전까지 여러 번 고칠 수 있음</li>
+          <li lang="en">English answers welcome</li>
+        </ul>
+      </div>
+      <div class="cd-box">
+        <p class="lab">작성 마감</p>
+        <p class="dl">12월 21일(월) 오후 5시</p>
+        <div id="cdWrap" aria-live="off">
+          <div class="cd" id="cd" role="timer" aria-label="마감까지 남은 시간">
+            <div><b id="cdD">--</b><span>일</span></div>
+            <div><b id="cdH">--</b><span>시간</span></div>
+            <div><b id="cdM">--</b><span>분</span></div>
+            <div><b id="cdS">--</b><span>초</span></div>
+          </div>
+        </div>
+        <a class="btn" href="https://claude.ai/artifact/9iDkL4juk5tWZsoT8GTXyQ?sk=5ZN16OMQetUiWlg2Gmwvdw" target="_blank" rel="noopener">질문지 열기</a>
+        <p class="by">새 탭에서 열림 · claude.ai 로그인 필요</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 준비물 -->
+<section id="pack">
+  <div class="wrap">
+    <div class="sec-h"><h2>준비물</h2><span>CHECKLIST</span></div>
+    <div class="card">
+      <ul class="chk" id="chk">
+        <li><label><input type="checkbox" data-k="swim"><span>온천용 수영복 <small>(없으면 운동복)</small></span></label></li>
+        <li><label><input type="checkbox" data-k="warm"><span>따뜻한 옷 <small>(추울 수 있음)</small></span></label></li>
+        <li><label><input type="checkbox" data-k="wash"><span>세면도구</span></label></li>
+        <li><label><input type="checkbox" data-k="pj"><span>잠옷</span></label></li>
+        <li><label><input type="checkbox" data-k="charger"><span>충전기</span></label></li>
+        <li><label><input type="checkbox" data-k="med"><span>개인 상비약</span></label></li>
+      </ul>
+      <p class="note" style="margin-top:10px">체크는 이 기기에 저장됨</p>
+    </div>
+  </div>
+</section>
+
+<!-- 식구 -->
+<section id="family">
+  <div class="wrap">
+    <div class="sec-h"><h2>삶 식구</h2><span>FAMILY</span></div>
+    <ul class="fam">
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="최성웅 캐릭터">
+          <rect width="120" height="120" fill="#EBFBF7"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#1F2A44"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#E2B48C"/>
+          <path d="M60 97l-13-11 4-5 9 8 9-8 4 5z" fill="#fff"/>
+          <circle cx="35" cy="57" r="5" fill="#F3C9A5"/><circle cx="85" cy="57" r="5" fill="#F3C9A5"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#F3C9A5"/>
+          <path d="M34 50c-2-20 10-30 26-30s28 10 26 30c-2-6-5-10-9-12-11 3-23 3-34 0-4 2-7 6-9 12z" fill="#1D1D1F"/>
+          <path d="M39 31l2-11 6 6 3-10 6 8 5-9 5 9 6-6 1 9 6-2-3 10z" fill="#1D1D1F"/>
+          <g fill="none" stroke="#1D1D1F" stroke-linecap="round"><path d="M44 49l10-2M66 47l10 2" stroke-width="2.200"/><path d="M45 57q5-5 10 0M65 57q5-5 10 0" stroke-width="2.600"/><path d="M53 67q8 5 15-2" stroke-width="2.200"/></g>
+          <ellipse cx="43" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity=".45"/><ellipse cx="77" cy="64" rx="5" ry="3" fill="#FF9E8A" opacity=".45"/>
+        </svg>
+        <b>최성웅</b><small>대표</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="서유민 캐릭터">
+          <rect width="120" height="120" fill="#FEEEF0"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#fff"/>
+          <ellipse cx="60" cy="53" rx="34" ry="35" fill="#fff"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <ellipse cx="60" cy="56" rx="24" ry="25" fill="#FFDFC4"/>
+          <path d="M34 54c-2-20 10-33 26-33s28 13 26 33c-5-9-14-14-26-14s-21 5-26 14z" fill="#fff"/>
+          <circle cx="50" cy="29" r="2" fill="#1D1D1F"/><circle cx="70" cy="29" r="2" fill="#1D1D1F"/>
+          <ellipse cx="60" cy="34" rx="6" ry="4" fill="#FFA63D"/>
+          <path d="M42 20l3-11 7 7 8-12 8 12 7-7 3 11c-12-4-24-4-36 0z" fill="#D9DDE3"/>
+          <path d="M60 15c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2z" fill="#F0558B"/>
+          <circle cx="48" cy="15" r="1.800" fill="#F0558B"/><circle cx="72" cy="15" r="1.800" fill="#F0558B"/>
+          <circle cx="50" cy="58" r="2.800" fill="#1D1D1F"/><circle cx="70" cy="58" r="2.800" fill="#1D1D1F"/>
+          <ellipse cx="44" cy="65" rx="5" ry="3" fill="#FF8FA8" opacity=".55"/><ellipse cx="76" cy="65" rx="5" ry="3" fill="#FF8FA8" opacity=".55"/>
+          <path d="M54 68q6 5 12 0" fill="none" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+          <path d="M40 92q20 12 40 0" fill="none" stroke="#F0558B" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 6"/>
+          <path d="M60 101c-3-5-10-1-6 4l6 6 6-6c4-5-3-9-6-4z" fill="#F0558B"/>
+        </svg>
+        <b>서유민</b><small>COO</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="임지은 캐릭터">
+          <rect width="120" height="120" fill="#EFF3FE"/>
+          <path d="M29 56c0-23 13-37 31-37s31 14 31 37v50H29z" fill="#8B5A3C"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#6E6E73"/>
+          <path d="M48 88h24l-12 34z" fill="#fff"/>
+          <path d="M48 88l12 34-20-22zM72 88l-12 34 20-22z" fill="#5A5A60"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#FFDFC4"/>
+          <path d="M35 56c-2-18 8-31 25-31s27 13 25 31c-3-10-9-16-17-19-8 8-20 12-33 19z" fill="#8B5A3C"/>
+          <g fill="#fff" stroke="#1D1D1F" stroke-width="2.600"><rect x="40" y="50" width="17" height="13" rx="3"/><rect x="63" y="50" width="17" height="13" rx="3"/></g>
+          <path d="M57 55h6M40 54l-5-2M80 54l5-2" stroke="#1D1D1F" stroke-width="2.600" stroke-linecap="round"/>
+          <circle cx="49" cy="57" r="2.800" fill="#1D1D1F"/><circle cx="71" cy="57" r="2.800" fill="#1D1D1F"/>
+          <path d="M54 69q6 5 12 0" fill="none" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+          <ellipse cx="43" cy="68" rx="4" ry="2.500" fill="#FF9E8A" opacity=".45"/><ellipse cx="77" cy="68" rx="4" ry="2.500" fill="#FF9E8A" opacity=".45"/>
+        </svg>
+        <b>임지은</b><small>Researcher</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="박채원 캐릭터">
+          <rect width="120" height="120" fill="#FFF2EA"/>
+          <path d="M34 44C14 36 6 16 12 8c12 0 26 12 32 28z" fill="#4E7FD1"/><path d="M33 39C20 32 14 20 16 13c8 2 16 10 21 21z" fill="#C59BD6"/>
+          <path d="M86 44c20-8 28-28 22-36-12 0-26 12-32 28z" fill="#4E7FD1"/><path d="M87 39c13-7 19-19 17-26-8 2-16 10-21 21z" fill="#C59BD6"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#4E7FD1"/>
+          <ellipse cx="60" cy="104" rx="18" ry="14" fill="#A9C8F2"/>
+          <ellipse cx="60" cy="53" rx="34" ry="35" fill="#4E7FD1"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <ellipse cx="60" cy="56" rx="24" ry="25" fill="#FFDFC4"/>
+          <path d="M34 54c-2-20 10-33 26-33s28 13 26 33c-5-9-14-14-26-14s-21 5-26 14z" fill="#4E7FD1"/>
+          <ellipse cx="60" cy="31" rx="5" ry="3.500" fill="#2F4F94"/>
+          <circle cx="50" cy="58" r="2.800" fill="#1D1D1F"/><path d="M66 58q4-4 8 0" fill="none" stroke="#1D1D1F" stroke-width="2.600" stroke-linecap="round"/>
+          <ellipse cx="44" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".5"/><ellipse cx="76" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".5"/>
+          <path d="M55 68q5 4 10 0" fill="none" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+          <g transform="rotate(-18 84 92)"><rect x="76" y="80" width="16" height="24" rx="3" fill="#fff" stroke="#A9C8F2" stroke-width="2"/><rect x="78" y="88" width="12" height="14" rx="2" fill="#B5553C"/><path d="M84 80l3-12" stroke="#FFA63D" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <b>박채원</b><small>UX/UI 디자이너</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="박지호 캐릭터">
+          <rect width="120" height="120" fill="#EBFBF7"/>
+          <path d="M28 56c0-23 13-37 32-37s32 14 32 37c0 10 4 13 2 21s3 12 0 20-5 10-5 23H31c0-13-3-15-5-23s3-12 0-20 2-11 2-21z" fill="#1D1D1F"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#F6D0D0"/>
+          <path d="M34 96v24M46 90v30M74 90v30M86 96v24" stroke="#fff" stroke-width="1.600" opacity=".8"/>
+          <path d="M26 98c2-10 6-16 14-20l4 14c-6 6-9 14-9 28h-9c2-8 2-14 0-22zM94 98c-2-10-6-16-14-20l-4 14c6 6 9 14 9 28h9c-2-8-2-14 0-22z" fill="#1D1D1F"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#FFE4CF"/>
+          <path d="M35 56c-2-19 8-31 25-31s27 12 25 31c-2-5-4-8-7-10-2 3-5 4-8 4 1-2 1-4 0-6-4 5-11 7-17 6 1-1 2-3 2-5-4 5-10 6-14 6-3 1-5 3-6 5z" fill="#1D1D1F"/>
+          <g fill="none" stroke="#1D1D1F" stroke-width="2.600" stroke-linecap="round"><path d="M45 58q5 4 10 0M65 58q5 4 10 0"/></g>
+          <ellipse cx="43" cy="66" rx="5" ry="3" fill="#FF8FA8" opacity=".55"/><ellipse cx="77" cy="66" rx="5" ry="3" fill="#FF8FA8" opacity=".55"/>
+          <path d="M56 69q4 3 8 0" fill="none" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+        </svg>
+        <b>박지호</b><small>경영지원</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="Javlon 캐릭터">
+          <rect width="120" height="120" fill="#EBFBF7"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#8E8E93"/>
+          <path d="M46 88q14 12 28 0" fill="none" stroke="#77777C" stroke-width="3"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#E6BE9C"/>
+          <circle cx="34" cy="58" r="6" fill="#F7D7BC"/><circle cx="86" cy="58" r="6" fill="#F7D7BC"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#F7D7BC"/>
+          <path d="M35 50c-3-18 9-28 25-28s28 10 25 28c-1-8-4-13-8-16-3-3-8-5-17-5s-14 2-17 5c-4 3-7 8-8 16z" fill="#2E2A28"/>
+          <g fill="none" stroke="#2E2A28" stroke-linecap="round"><path d="M44 50q5-2 10 0M66 50q5-2 10 0" stroke-width="2"/><path d="M53 68q8 4 15-1" stroke-width="2.200"/></g>
+          <circle cx="50" cy="57" r="2.800" fill="#4A2F1E"/><circle cx="70" cy="57" r="2.800" fill="#4A2F1E"/>
+          <path d="M60 58v5" stroke="#E6BE9C" stroke-width="2.200" stroke-linecap="round"/>
+          <ellipse cx="43" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".4"/><ellipse cx="77" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".4"/>
+        </svg>
+        <b>Javlon</b><small></small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="Eldor 캐릭터">
+          <rect width="120" height="120" fill="#EFF3FE"/>
+          <path d="M34 92c2-12 12-18 26-18s24 6 26 18z" fill="#01AF9C"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#00CBA1"/>
+          <path d="M54 96v14M66 96v14" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#EBC3A0"/>
+          <circle cx="35" cy="57" r="5" fill="#F9D9BD"/><circle cx="85" cy="57" r="5" fill="#F9D9BD"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#F9D9BD"/>
+          <path d="M34 52c-3-20 9-31 26-31s29 11 26 31c-2-7-5-11-9-14-8 5-20 6-32 1-5 2-9 6-11 13z" fill="#3A2A1E"/>
+          <g fill="none" stroke="#3A2A1E" stroke-linecap="round"><path d="M44 50h10M66 50h10" stroke-width="2.200"/><path d="M54 67q6 5 12 0" stroke-width="2.200"/></g>
+          <circle cx="50" cy="57" r="2.800" fill="#1D1D1F"/><circle cx="70" cy="57" r="2.800" fill="#1D1D1F"/>
+          <ellipse cx="43" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".45"/><ellipse cx="77" cy="65" rx="5" ry="3" fill="#FF9E8A" opacity=".45"/>
+        </svg>
+        <b>Eldor</b><small></small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="김영비 캐릭터">
+          <rect width="120" height="120" fill="#FEEEF0"/>
+          <path d="M30 54c0-22 12-34 30-34s30 12 30 34v24c0 5-3 7-7 7H37c-4 0-7-2-7-7z" fill="#2B2320"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#fff"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <g fill="#fff" stroke="#E5E5EA" stroke-width="1.500"><circle cx="42" cy="91" r="6"/><circle cx="51" cy="95" r="6"/><circle cx="60" cy="97" r="6"/><circle cx="69" cy="95" r="6"/><circle cx="78" cy="91" r="6"/></g>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#FFDFC4"/>
+          <path d="M35 51c0-16 10-26 25-26s25 10 25 26c-3-2-6-3-9-3l-2-5-3 5c-4-1-8-1-11-1l-2-5-3 5c-5 0-9 1-12 2l-2-4-2 5c-2 0-3 1-4 1z" fill="#2B2320"/>
+          <path d="M35 62v7" stroke="#C9C9CF" stroke-width="1.600"/><circle cx="35" cy="71" r="2.200" fill="#D9DDE3"/>
+          <g fill="none" stroke="#1D1D1F" stroke-width="2.600" stroke-linecap="round"><path d="M45 58q5-5 10 0M65 58q5-5 10 0"/></g>
+          <path d="M54 66h12a6 6 0 01-12 0z" fill="#B5553C"/>
+          <ellipse cx="43" cy="65" rx="5" ry="3" fill="#FF8FA8" opacity=".6"/><ellipse cx="77" cy="65" rx="5" ry="3" fill="#FF8FA8" opacity=".6"/>
+          <g transform="rotate(24 94 92)"><rect x="88" y="84" width="13" height="26" rx="4" fill="#2F7A4F"/><rect x="92" y="72" width="5" height="14" rx="2" fill="#2F7A4F"/><rect x="88" y="92" width="13" height="10" fill="#FFF2EA"/></g>
+        </svg>
+        <b>김영비</b><small>Marketer</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="타마요세 슌 캐릭터">
+          <rect width="120" height="120" fill="#EFF3FE"/>
+          <path d="M22 96c-12-6-16-2-18 4 6 6 14 6 22 2zM98 96c12-6 16-2 18 4-6 6-14 6-22 2z" fill="#fff"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#FFD66B"/>
+          <circle cx="51" cy="19" r="5.500" fill="#F2BE45"/><circle cx="60" cy="16" r="5.500" fill="#F2BE45"/><circle cx="69" cy="19" r="5.500" fill="#F2BE45"/>
+          <ellipse cx="60" cy="53" rx="34" ry="35" fill="#FFD66B"/>
+          <rect x="52" y="74" width="16" height="18" rx="7" fill="#F2C9A8"/>
+          <path d="M50 88h20l-10 12z" fill="#fff"/>
+          <path d="M57 90h6l2 14-5 5-5-5z" fill="#F0558B"/>
+          <ellipse cx="60" cy="56" rx="24" ry="25" fill="#FFE4CF"/>
+          <path d="M34 54c-2-20 10-33 26-33s28 13 26 33c-5-9-14-14-26-14s-21 5-26 14z" fill="#FFD66B"/>
+          <path d="M43 48h12M65 48h12" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="58" r="3.200" fill="#3A3A3C"/><circle cx="70" cy="58" r="3.200" fill="#3A3A3C"/>
+          <circle cx="51" cy="57" r="1" fill="#fff"/><circle cx="71" cy="57" r="1" fill="#fff"/>
+          <g fill="none" stroke="#F27BA5" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M40 58v4c0 3 2 5 5 5h7c3 0 5-2 5-5v-3M63 59v3c0 3 2 5 5 5h7c3 0 5-2 5-5v-4M57 60q3-3 6 0M40 58l-5-2M80 58l5-2"/></g>
+          <path d="M57 72h6" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+        </svg>
+        <b>타마요세 슌</b><small>일본 PO</small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="신예진 캐릭터">
+          <rect width="120" height="120" fill="#FFF2EA"/>
+          <path d="M30 56c0-22 12-36 30-36s30 14 30 36v32c0 5-3 7-7 7H37c-4 0-7-2-7-7z" fill="#4A3426"/>
+          <path d="M16 122c0-24 19-36 44-36s44 12 44 36z" fill="#FFB37A"/>
+          <rect x="52" y="74" width="16" height="12" rx="6" fill="#F2C9A8"/>
+          <rect x="48" y="82" width="24" height="12" rx="6" fill="#FFC599"/>
+          <ellipse cx="60" cy="54" rx="25" ry="27" fill="#FFDFC4"/>
+          <path d="M35 56c-2-18 8-30 25-30s27 12 25 30c-2-8-6-13-12-17-9 9-24 11-38 17z" fill="#4A3426"/>
+          <rect x="72" y="40" width="10" height="4" rx="2" fill="#00CBA1" transform="rotate(28 77 42)"/>
+          <circle cx="50" cy="58" r="2.800" fill="#1D1D1F"/><circle cx="70" cy="58" r="2.800" fill="#1D1D1F"/>
+          <ellipse cx="43" cy="66" rx="5" ry="3" fill="#FF9E8A" opacity=".5"/><ellipse cx="77" cy="66" rx="5" ry="3" fill="#FF9E8A" opacity=".5"/>
+          <path d="M54 68q6 5 12 0" fill="none" stroke="#1D1D1F" stroke-width="2.200" stroke-linecap="round"/>
+        </svg>
+        <b>신예진</b><small></small>
+      </li>
+
+      <li>
+        <svg class="av" viewBox="0 0 120 120" role="img" aria-label="카이 캐릭터">
+          <rect width="120" height="120" fill="#FFF2EA"/>
+          <path d="M20 122c0-22 17-34 40-34s40 12 40 34z" fill="#E8A866"/>
+          <ellipse cx="60" cy="112" rx="16" ry="20" fill="#fff"/>
+          <path d="M33 46l-3-30 24 16z" fill="#E8A866"/><path d="M36 40l-1-16 12 9z" fill="#F7B9A8"/>
+          <path d="M87 46l3-30-24 16z" fill="#E8A866"/><path d="M84 40l1-16-12 9z" fill="#F7B9A8"/>
+          <ellipse cx="60" cy="56" rx="29" ry="26" fill="#E8A866"/>
+          <path d="M56 32h8l3 24H53z" fill="#fff"/>
+          <ellipse cx="60" cy="67" rx="15" ry="12" fill="#fff"/>
+          <circle cx="47" cy="54" r="3.200" fill="#1D1D1F"/><circle cx="73" cy="54" r="3.200" fill="#1D1D1F"/>
+          <circle cx="48" cy="53" r="1" fill="#fff"/><circle cx="74" cy="53" r="1" fill="#fff"/>
+          <ellipse cx="60" cy="62" rx="4.500" ry="3.400" fill="#1D1D1F"/>
+          <path d="M60 65v4M53 70q3.500 4 7-1q3.500 5 7 1" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M57 72h6v4a3 3 0 01-6 0z" fill="#F27BA5"/>
+          <path d="M40 86q20 10 40 0l-4 8q-16 6-32 0z" fill="#00CBA1"/><path d="M54 93l6 12 6-12z" fill="#00CBA1"/>
+        </svg>
+        <b>카이</b><small>강아지</small>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- 게임 -->
+<section id="games">
+  <div class="wrap">
+    <div class="sec-h"><h2>게임</h2><span>GAMES</span></div>
+
+    <div class="card">
+      <h3>참가자</h3>
+      <p class="note">이름을 누르면 뽑기에서 빠짐. 당번 뽑기와 노래방 순서에 같이 적용.</p>
+      <div class="pool" id="pool"></div>
+    </div>
+
+    <div class="g2 mt">
+      <div class="card">
+        <h3>당번 뽑기</h3>
+        <ul class="duty" id="duty" aria-live="polite">
+          <li class="t-orange"><span>고기 굽기</span><b>?</b></li>
+          <li class="t-blue"><span>설거지</span><b>?</b></li>
+          <li class="t-pink"><span>불 피우기</span><b>?</b></li>
+          <li class="t-mint"><span>장보기 짐</span><b>?</b></li>
+        </ul>
+        <button class="btn" type="button" id="dutyBtn">돌리기</button>
+      </div>
+
+      <div class="card">
+        <h3>노래방 순서</h3>
+        <p class="empty" id="singEmpty">섞기를 누르면 순서가 나옴</p>
+        <ol class="sing" id="sing" aria-live="polite"></ol>
+        <button class="btn" type="button" id="singBtn">섞기</button>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+        <h3>밸런스 게임</h3><span class="bal-n" id="balN">1 / 15</span>
+      </div>
+      <div class="bal" aria-live="polite">
+        <button type="button" class="a" id="balA" aria-pressed="false"></button>
+        <i>VS</i>
+        <button type="button" class="b" id="balB" aria-pressed="false"></button>
+      </div>
+      <div class="btns">
+        <button class="btn line" type="button" id="balPrev">이전</button>
+        <button class="btn" type="button" id="balNext">다음</button>
+        <button class="btn line" type="button" id="balMix">섞기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">(주)삶 · 2026 워크샵 · 12월 21일(월) ~ 22일(화)</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+  var toastT;
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},1800)}
+  var store={
+    get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+
+  /* 메뉴 */
+  var menuBtn=$('menuBtn'),nav=$('nav');
+  function closeNav(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+  menuBtn.addEventListener('click',function(){var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o?'true':'false')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')closeNav()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeNav()});
+
+  /* 주소 복사 */
+  $('copyBtn').addEventListener('click',function(){
+    var text=$('addr').textContent.trim();
+    function ok(){toast('주소 복사됨')}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');ok()}catch(e){toast('복사 실패. 주소를 길게 눌러 복사')}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else{fallback()}
+  });
+
+  /* 말해보삶 카운트다운 */
+  var DEADLINE=new Date('2026-12-21T17:00:00+09:00').getTime();
+  var cdTimer;
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var left=DEADLINE-Date.now();
+    if(left<=0){
+      $('cdWrap').innerHTML='<p class="cd-done">마감. 워크샵에서 같이 열어요</p>';
+      clearInterval(cdTimer);return;
+    }
+    var s=Math.floor(left/1000);
+    $('cdD').textContent=Math.floor(s/86400);
+    $('cdH').textContent=pad(Math.floor(s%86400/3600));
+    $('cdM').textContent=pad(Math.floor(s%3600/60));
+    $('cdS').textContent=pad(s%60);
+  }
+  cdTimer=setInterval(tick,1000);tick();
+
+  /* 준비물 체크 */
+  var CK='ws2026-check',checked=store.get(CK)||{};
+  Array.prototype.forEach.call(document.querySelectorAll('#chk input'),function(el){
+    el.checked=!!checked[el.dataset.k];
+    el.addEventListener('change',function(){checked[el.dataset.k]=el.checked;store.set(CK,checked)});
+  });
+
+  /* 참가자 */
+  var PEOPLE=['최성웅','서유민','임지은','박채원','박지호','Javlon','Eldor','김영비','타마요세 슌','신예진'];
+  var PK='ws2026-out',out=store.get(PK)||[];
+  var poolEl=$('pool');
+  PEOPLE.forEach(function(name){
+    var b=document.createElement('button');b.type='button';b.textContent=name;
+    b.setAttribute('aria-pressed',out.indexOf(name)<0?'true':'false');
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',on?'false':'true');
+      if(on){out.push(name)}else{out=out.filter(function(n){return n!==name})}
+      store.set(PK,out);
+    });
+    poolEl.appendChild(b);
+  });
+  function pool(){return PEOPLE.filter(function(n){return out.indexOf(n)<0})}
+
+  /* 당번 뽑기 */
+  var dutyBtn=$('dutyBtn'),slots=document.querySelectorAll('#duty li');
+  dutyBtn.addEventListener('click',function(){
+    var p=pool();
+    if(!p.length){toast('참가자를 한 명 이상 고르기');return}
+    var picks=shuffle(p);
+    dutyBtn.disabled=true;
+    var done=0;
+    Array.prototype.forEach.call(slots,function(li,i){
+      var b=li.querySelector('b'),final=picks[i%picks.length];
+      li.classList.remove('on');
+      function finish(){b.textContent=final;li.classList.add('on');done++;if(done===slots.length){dutyBtn.disabled=false;dutyBtn.textContent='다시 돌리기'}}
+      if(reduce){finish();return}
+      var iv=setInterval(function(){b.textContent=p[Math.floor(Math.random()*p.length)]},70);
+      setTimeout(function(){clearInterval(iv);finish()},900+i*650);
+    });
+  });
+
+  /* 노래방 순서 */
+  $('singBtn').addEventListener('click',function(){
+    var p=pool();
+    if(!p.length){toast('참가자를 한 명 이상 고르기');return}
+    var ol=$('sing');ol.innerHTML='';
+    shuffle(p).forEach(function(n){var li=document.createElement('li');li.textContent=n;ol.appendChild(li)});
+    $('singEmpty').hidden=true;
+    $('singBtn').textContent='다시 섞기';
+  });
+
+  /* 밸런스 게임 */
+  var CARDS=[
+    ['평생 여름만','평생 겨울만'],
+    ['산','바다'],
+    ['탕수육 찍먹','탕수육 부먹'],
+    ['물냉면','비빔냉면'],
+    ['팥 붕어빵','슈크림 붕어빵'],
+    ['민트초코 좋다','민트초코 싫다'],
+    ['평생 라면 금지','평생 떡볶이 금지'],
+    ['과거로 시간 여행','미래로 시간 여행'],
+    ['순간 이동','하늘 날기'],
+    ['카이 말 알아듣기','세계 모든 언어 하기'],
+    ['계획 꽉 찬 여행','무계획 여행'],
+    ['평생 노래방 금지','평생 영화관 금지'],
+    ['불멍 1시간','온천 1시간'],
+    ['한여름에 패딩','한겨울에 반팔'],
+    ['일찍 자고 일찍 일어나기','늦게 자고 늦게 일어나기']
+  ];
+  var deck=CARDS.slice(),bi=0,pickd={};
+  var bA=$('balA'),bB=$('balB');
+  function draw(){
+    bA.textContent=deck[bi][0];bB.textContent=deck[bi][1];
+    $('balN').textContent=(bi+1)+' / '+deck.length;
+    var k=deck[bi][0];
+    bA.setAttribute('aria-pressed',pickd[k]==='a'?'true':'false');
+    bB.setAttribute('aria-pressed',pickd[k]==='b'?'true':'false');
+  }
+  bA.addEventListener('click',function(){pickd[deck[bi][0]]='a';draw()});
+  bB.addEventListener('click',function(){pickd[deck[bi][0]]='b';draw()});
+  $('balNext').addEventListener('click',function(){bi=(bi+1)%deck.length;draw()});
+  $('balPrev').addEventListener('click',function(){bi=(bi-1+deck.length)%deck.length;draw()});
+  $('balMix').addEventListener('click',function(){deck=shuffle(CARDS);bi=0;pickd={};draw();toast('카드 섞음')});
+  draw();
+})();
+</script>
+</body>
+</html>
