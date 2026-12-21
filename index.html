@@ -881,7 +881,7 @@ footer{padding:48px 0 40px;text-align:center;color:var(--sub);font-size:13px}
    url이 비어 있으면 차 선택은 이 폰(localStorage)에만 저장.
    url을 넣으면 GET(JSON {cars:{이름:"venti"|"choi"}})으로 읽고 PUT(JSON 전체)으로 저장, 30초마다 새로 고침.
    인증 헤더가 필요한 저장소면 headers: {...} 를 같이 넣기. */
-const SHARED = { url: '' };
+const SHARED = { url: 'https://ws2026-cars.leochoi-bbd.workers.dev' };
 
 (function(){
   'use strict';
