@@ -1043,18 +1043,21 @@ const SHARED = { url: 'https://ws2026-cars.leochoi-bbd.workers.dev' };
     }
   };
   const carOf=n=>cars[n]||(n==='최성웅'?'choi':null);
+  let synced=false;
   async function pull(){
     if(!SHARED.url)return;
     try{const d=await Shared.get();cars=clean(d.cars);link='ok'}catch(e){link='fail'}
+    if(link==='ok'&&!synced){synced=true;if(me&&carLocal[me]&&!cars[me]){setCar(me,carLocal[me]);return}}
     renderCars();
   }
   async function setCar(name,car){
     const put=o=>{if(car)o[name]=car;else delete o[name]};
     put(carLocal);store.set(CARK,carLocal);put(cars);renderCars();
     if(!SHARED.url)return;
-    try{ /* 읽고, 합치고, 쓰기 */
-      const d=await Shared.get();const c=clean(d.cars);put(c);d.cars=c;
-      await Shared.put(d);cars=c;link='ok';
+    try{ /* 저장소에서 내 몫만 바꾸기 */
+      const r=await fetch(SHARED.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,car:car||null})});
+      if(!r.ok)throw new Error('post');
+      const d=await r.json();cars=clean(d.cars);link='ok';
     }catch(e){link='fail';toast('모두 보기 연결 실패. 이 폰에만 저장됨')}
     renderCars();
   }
